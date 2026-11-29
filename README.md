@@ -76,14 +76,15 @@ Example `/api/info` response:
 Screenshots are in the `doc` directory.
 
 ![Application running](doc/01-app-running.png)
-![GET info](doc/02-get-info.png)
-![POST 201](doc/03-post-201.png)
-![GET all](doc/04-get-all.png)
-![GET by id](doc/05-get-by-id.png)
-![PUT 200](doc/06-put-200.png)
-![Filter](doc/07-filter.png)
-![DELETE 204](doc/08-delete-204.png)
-![Error 404](doc/09-error-404.png)
+![GET info](doc/02-get-info.p.png)
+![POST 201](doc/03-post-201.png.png)
+![GET all](doc/04-get-all.png.png)
+![GET by id](doc/05-get-by-id.png.png)
+![PUT 200](doc/06-put-200.png.png)
+![Filter](doc/07-filter.png.png)
+![DELETE 204](doc/08-delete-204.png.png)
+![Error 404](doc/09-error-404.png.png)
+![Error 400](doc/10-error-400.png.png)
 
 ## Pull Requests (team collaboration)
 
