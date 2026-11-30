@@ -75,6 +75,7 @@ Example `/api/info` response:
 
 Screenshots are in the `doc` directory.
 
+![Application running](doc/01-app-running.png)
 ![GET info](doc/02-get-info.p.png)
 ![POST 201](doc/03-post-201.png.png)
 ![GET all](doc/04-get-all.png.png)
