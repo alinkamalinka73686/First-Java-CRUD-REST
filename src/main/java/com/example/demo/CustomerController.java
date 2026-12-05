@@ -73,6 +73,13 @@ public class CustomerController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/statistics")
+    public Map<String, Object> statistics() {
+        return Map.of(
+                "totalCustomers", repository.count(),
+                "contributorStudentId", "73795");
+    }
+
     private boolean contains(String value, String query) {
         return value != null && value.toLowerCase().contains(query);
     }
