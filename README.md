@@ -68,25 +68,25 @@ All screenshots are in the `doc` directory.
 ![Application running](doc/app-running.png)
 
 ### GET all customers
-![GET all](doc/get-all.png)
+![GET all](doc/Screenshot%202026-12-05%20235009.png)
 
-### POST
-![POST](doc/post.png)
+### POST (201 Created)
+![POST](doc/Screenshot%202026-12-05%20234520.png)
 
-### PUT
-![PUT](doc/put.png)
+### PUT (200 OK)
+![PUT](doc/Screenshot%202026-12-05%20234607.png)
 
-### DELETE
-![DELETE](doc/delete.png)
+### DELETE (204 No Content)
+![DELETE](doc/Screenshot%202026-12-05%20234713.png)
 
-### Filtering
-![Filter](doc/filter.png)
+### Filtering (?name=John)
+![Filter](doc/Screenshot%202026-12-05%20235028.png)
 
-### Error response (404)
-![Error 404](doc/error-404.png)
+### Error response (404 Not Found)
+![Error 404](doc/Screenshot%202026-12-05%20234951.png)
 
 ### Statistics endpoint
-![Statistics](doc/statistics.png)
+![Statistics](doc/Screenshot%202026-12-05%20235054.png)
 
 ### Info endpoint
-![Info](doc/info.png)
+![Info](doc/Screenshot%202026-12-05%20235110.png)
