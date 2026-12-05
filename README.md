@@ -2,91 +2,91 @@
 
 **Student ID:** 73686
 
-A Spring Boot application with a Vaadin web interface and a REST API for managing customers. The REST API and the Vaadin interface use the same `CustomerRepository` and the same H2 in-memory database.
-
-## Requirements
-
-- Java 21
-- Maven (the Maven wrapper `mvnw` is included)
+A Spring Boot CRUD application that exposes its functionality through a REST API. The graphical interface and the REST API work on the same data.
 
 ## Running the application
 
-```bash
+Requirements: JDK 21 and Maven (the Maven wrapper is included).
+
+```
 git clone https://github.com/alinkamalinka73686/First-Java-CRUD-REST.git
 cd First-Java-CRUD-REST
+chmod +x mvnw
 ./mvnw spring-boot:run
 ```
 
-On Windows: `mvnw.cmd spring-boot:run`. Or run `DemoApplication` from IntelliJ IDEA.
-
-- Vaadin interface: http://localhost:8080/ui/
-- REST API base URL: http://localhost:8080/api
-
-Data is stored in an H2 in-memory database, so it is cleared when the application stops.
+The application starts on `http://localhost:8080`.
 
 ## API endpoints
 
-| Method | Endpoint | Description | Success code |
-|---|---|---|---|
+| Method | Endpoint | Description | Status codes |
+|--------|----------|-------------|--------------|
 | GET | `/api/customers` | Return all customers | 200 |
-| GET | `/api/customers/{id}` | Return a customer by ID | 200 |
-| POST | `/api/customers` | Create a customer | 201 |
-| PUT | `/api/customers/{id}` | Update a customer | 200 |
-| DELETE | `/api/customers/{id}` | Delete a customer | 204 |
-| GET | `/api/customers?name=John` | Filter by first or last name (case-insensitive) | 200 |
-| GET | `/api/info` | Application information | 200 |
-| GET | `/api/customers/statistics` | Statistics (added by partner via Pull Request) | 200 |
-
-Error codes: `400 Bad Request` (invalid data), `404 Not Found` (customer does not exist).
-
-Error response example:
-
-```json
-{"status":404,"message":"Customer with id 999 not found"}
-```
+| GET | `/api/customers?name=John` | Filter customers by name | 200 |
+| GET | `/api/customers/{id}` | Return a customer by ID | 200, 404 |
+| POST | `/api/customers` | Create a customer | 201, 400 |
+| PUT | `/api/customers/{id}` | Update a customer | 200, 400, 404 |
+| DELETE | `/api/customers/{id}` | Delete a customer | 204, 404 |
+| GET | `/api/customers/statistics` | Total number of customers and contributor student ID | 200 |
+| GET | `/api/info` | Student ID, application name and version | 200 |
 
 ## Example requests
 
-```bash
-curl -i http://localhost:8080/api/info
-
-curl -i -X POST http://localhost:8080/api/customers \
-  -H "Content-Type: application/json" \
-  -d '{"firstName":"John","lastName":"Smith","email":"john@example.com"}'
-
-curl -i http://localhost:8080/api/customers
-curl -i http://localhost:8080/api/customers/1
-curl -i "http://localhost:8080/api/customers?name=john"
-
-curl -i -X PUT http://localhost:8080/api/customers/1 \
-  -H "Content-Type: application/json" \
-  -d '{"firstName":"John","lastName":"Doe","email":"john.doe@example.com"}'
-
-curl -i -X DELETE http://localhost:8080/api/customers/1
+```
+curl http://localhost:8080/api/customers
+curl "http://localhost:8080/api/customers?name=John"
+curl http://localhost:8080/api/customers/1
+curl -X POST http://localhost:8080/api/customers -H "Content-Type: application/json" -d '{"firstName":"John","lastName":"Smith","email":"john@mail.com"}'
+curl -X PUT http://localhost:8080/api/customers/1 -H "Content-Type: application/json" -d '{"firstName":"John","lastName":"Updated","email":"john@mail.com"}'
+curl -X DELETE http://localhost:8080/api/customers/1
+curl http://localhost:8080/api/customers/statistics
+curl http://localhost:8080/api/info
 ```
 
-Example `/api/info` response:
+Example response of `GET /api/info`:
 
 ```json
 {"studentId":"73686","applicationName":"First-Java-CRUD-REST","version":"1.0.0"}
 ```
 
+Example response of `GET /api/customers/statistics`:
+
+```json
+{"contributorStudentId":"73795","totalCustomers":2}
+```
+
+## Pull Requests
+
+- Partner's contribution to this repository (statistics endpoint, student ID 73795): https://github.com/alinkamalinka73686/First-Java-CRUD-REST/pull/1
+- My contribution to my partner's repository (statistics endpoint, student ID 73686): https://github.com/73795/First-Java-CRUD-REST/pull/1
+
 ## Screenshots
 
-Screenshots are in the `doc` directory.
+All screenshots are in the `doc` directory.
 
-![Application running](doc/01-app-running.png)
-![GET info](doc/02-get-info.p.png)
-![POST 201](doc/03-post-201.png.png)
-![GET all](doc/04-get-all.png.png)
-![GET by id](doc/05-get-by-id.png.png)
-![PUT 200](doc/06-put-200.png.png)
-![Filter](doc/07-filter.png.png)
-![DELETE 204](doc/08-delete-204.png.png)
-![Error 404](doc/09-error-404.png.png)
-![Error 400](doc/10-error-400.png.png)
+### Application running
+![Application running](doc/app-running.png)
 
-## Pull Requests (team collaboration)
+### GET all customers
+![GET all](doc/get-all.png)
 
-- Partner's Pull Request in my repository (statistics endpoint): _link will be added_
-- My Pull Request in my partner's repository: _link will be added_
+### POST
+![POST](doc/post.png)
+
+### PUT
+![PUT](doc/put.png)
+
+### DELETE
+![DELETE](doc/delete.png)
+
+### Filtering
+![Filter](doc/filter.png)
+
+### Error response (404)
+![Error 404](doc/error-404.png)
+
+### Statistics endpoint
+![Statistics](doc/statistics.png)
+
+### Info endpoint
+![Info](doc/info.png)
