@@ -65,7 +65,7 @@ Example response of `GET /api/customers/statistics`:
 All screenshots are in the `doc` directory.
 
 ### Application running
-![Application running](doc/app-running.png)
+![Application running](doc/01-app-running.png.png)
 
 ### GET all customers
 ![GET all](doc/Screenshot%202026-12-05%20235009.png)
